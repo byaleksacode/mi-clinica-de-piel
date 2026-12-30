@@ -15,9 +15,11 @@ Lo que anotas y las fotos se quedan en el navegador del dispositivo que usas. No
 Usa **Guardar copia de mis datos** (en Mi diario o en el menú) para no perderlos o pasarlos a otro dispositivo.
 No subas esa copia al repositorio.
 
-## Qué no incluye
+## Análisis de la piel con una foto
 
-Analizar la piel con una foto solo funciona en la versión de Claude. Aquí el botón **Foto** guarda la foto en el diario, sin análisis.
+Lo hace el propio navegador, sin cuenta ni servidor. La foto no se envía a ningún sitio.
+Encuentra la cara y compara el rojo, el brillo y los puntos rojos con el resto de la piel. No detecta enfermedades ni lunares.
+Usa [face-api](https://github.com/vladmandic/face-api) (licencia MIT), en la carpeta `cara/`.
 
 ## El tiempo
 
