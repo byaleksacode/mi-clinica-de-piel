@@ -1,0 +1,57 @@
+/* Dibujos de Body: silueta de puntos (misma familia que la cara), figuras de ejercicios y esquemas. */
+const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CU=(()=>{const G=7.2,H=Math.hypot,cap=(x,y,a,b,c,d,r1,r2)=>{const vx=c-a,vy=d-b,t=Math.max(0,Math.min(1,((x-a)*vx+(y-b)*vy)/(vx*vx+vy*vy)));return H(x-a-vx*t,y-b-vy*t)<r1+(r2-r1)*t};
+const W=[[60,22],[68,31],[88,28],[118,20.5],[138,23],[162,32],[182,35],[204,34]],an=y=>{if(y<60||y>204)return 0;const i=Math.max(1,W.findIndex(p=>p[0]>=y)),[a,b]=W[i-1],[c,d]=W[i];return b+(d-b)*(y-a)/(c-a)};
+const brazo=(x,y)=>{const u=100+Math.abs(x-100);return cap(u,y,129,74,143,124,7.5,6)||cap(u,y,143,124,152,172,6,5)||H(u-154,y-181)<7},pierna=(x,y)=>{const u=100+Math.abs(x-100);return y>198&&(cap(u,y,118,200,116,276,17,10.5)||cap(u,y,116,276,115,352,11,6.5)||cap(u,y,115,356,119,366,7,6))},torso=(x,y)=>Math.abs(x-100)<an(y);
+const Z={escote:(x,y)=>torso(x,y)&&y<90,brazos:brazo,manos:(x,y)=>brazo(x,y)&&y>168,codos:(x,y)=>H(Math.abs(x-100)-43,y-124)<12,abdomen:(x,y)=>torso(x,y)&&y>112&&y<160,gluteos:(x,y)=>torso(x,y)&&y>=160,muslos:(x,y)=>pierna(x,y)&&y<262,piernas:pierna,rodillas:(x,y)=>pierna(x,y)&&Math.abs(y-276)<15,pies:(x,y)=>pierna(x,y)&&y>348,izq:(x,y)=>pierna(x,y)&&x>100,todo:()=>1,centro:(x,y)=>torso(x,y)&&y>84&&y<130,espalda:(x,y)=>torso(x,y)&&y<130,seco:(x,y)=>Z.codos(x,y)||Z.rodillas(x,y)||(pierna(x,y)&&y>352)};
+return(o={})=>{let a='';const zs=[].concat(o.z||[]).filter(k=>Z[k]);for(let j=0;j<54;j++)for(let i=-9;i<=9;i++){const x=100+i*G,y=4+j*G,cab=H((x-100)/15,(y-30)/19)<1,mo=H(x-100,y-7)<9.5||(H((x-100)/19,(y-26)/21)<1&&y<24);let op=0,f='currentColor',r=2.1;if(mo)op=.95;else if(cab)op=.3;else if((Math.abs(x-100)<7&&y>46&&y<62)||torso(x,y)||brazo(x,y)||pierna(x,y)){op=.34;if(zs.some(k=>Z[k](x,y))){f='var(--hi)';op=1;r=3.1}}if(op)a+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}" opacity="${op}"/>`}
+return`<svg class="cu" viewBox="${o.vb||'30 -6 140 386'}" role="img" aria-label="${o.a||'Silueta del cuerpo'}">${a}${o.x||''}</svg>`}})();
+/* Figura con dos posturas: hombro n, cadera h, pies f/f2, manos m/m2. Las rodillas y codos se calculan. */
+const FIG=(()=>{const IK=(p,q,l,s)=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.min(Math.hypot(dx,dy),2*l-.01)||1,a=Math.atan2(dy,dx)+s*Math.acos(Math.min(1,d/2/l));return[p[0]+l*Math.cos(a),p[1]+l*Math.sin(a)]};
+const J=p=>{const n=p.n,h=p.h,L=Math.hypot(n[0]-h[0],n[1]-h[1])||1,hd=p.hd||[n[0]+(n[0]-h[0])/L*15+1,n[1]+(n[1]-h[1])/L*15],pie=f=>{const k=IK(h,f,27.5,f[2]??-1);return[h,k,f,f[3]!=null?[f[3],f[4]]:[f[0]+9,f[1]+2]]},mano=m=>[n,IK(n,m,17,m[2]??1),m],m=p.m||[n[0]+3,n[1]+33];return{hd,mo:[hd[0]-(n[0]-h[0]>20?5:7),hd[1]-5],t:[n,h],l:pie(p.f),l2:pie(p.f2||p.f),a:mano(m),a2:mano(p.m2||m)}};
+const pt=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+return(A,B,x='',o={})=>{B=B||A;const a=J(A),b=J(B),q=o.t||2.8,mv=!QUIETO&&A!==B,an=(n,u,w)=>mv?`<animate attributeName="${n}" values="${u};${u};${w};${w};${u}" keyTimes="0;.1;.45;.6;1" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1" dur="${q}s" repeatCount="indefinite"/>`:'',ln=(k,c,w)=>`<polyline points="${pt(a[k])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${an('points',pt(a[k]),pt(b[k]))}</polyline>`,ci=(k,r,c)=>`<circle cx="${a[k][0].toFixed(1)}" cy="${a[k][1].toFixed(1)}" r="${r}" fill="${c}">${an('cx',a[k][0].toFixed(1),b[k][0].toFixed(1))}${an('cy',a[k][1].toFixed(1),b[k][1].toFixed(1))}</circle>`;
+const peso=o.w?`<circle cx="${a.a[2][0]}" cy="${a.a[2][1]}" r="5.5" fill="#403831">${an('cx',a.a[2][0],b.a[2][0])}${an('cy',a.a[2][1],b.a[2][1])}</circle>`:'';
+const fan=A!==B?`<g opacity=".16">${['l','t','a'].map(k=>`<polyline points="${pt(b[k])}" fill="none" stroke="#12382F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>`:'';
+return`<svg class="fig" viewBox="0 -20 160 144" role="img" aria-label="${esc(o.a||'Dibujo del ejercicio')}"><path d="M6 118.500H154" stroke="#cdbfae" stroke-width="2" stroke-linecap="round"/>${x}${fan}${ln('a2','#d9b9a4',6)}${ln('l2','#6f8b80',8.5)}${ln('l','#12382F',9)}${ln('t','#dba3ad',14)}${ci('mo',6.5,'#403831')}${ci('hd',8.5,'#e6c7b4')}${ln('a','#e6c7b4',6.5)}${peso}</svg>`}})();
+const SILLA='<path d="M40 92H70M42 92V117M68 92V117M42 92V58" stroke="#c9ab8e" stroke-width="4" stroke-linecap="round" fill="none"/>',PARED=x=>`<path d="M${x} -14V118" stroke="#cdbfae" stroke-width="5" stroke-linecap="round"/>`,ESCAL='<path d="M90 101H132V117H90Z" fill="#e3d5c3"/>',COJIN='<rect x="104" y="92" width="38" height="25" rx="8" fill="#B9CCFF"/>',ESTER='<path d="M12 116.500H148" stroke="#F4C6CF" stroke-width="5" stroke-linecap="round"/>';
+const PO={pie:{n:[80,25],h:[80,61],f:[80,114]},cuad:{n:[112,76],h:[76,80],f:[50,112,1],m:[112,113,1]}};
+const DIB={
+sent:()=>FIG({n:[80,25],h:[79,61],f:[80,114],m:[108,34]},{n:[84,56],h:[60,84],f:[80,114],m:[114,58]}),
+silla:()=>FIG({n:[82,25],h:[80,61],f:[82,114],m:[108,36]},{n:[70,52],h:[57,86],f:[82,114],m:[100,58]},SILLA),
+zanc:()=>FIG(PO.pie,{n:[78,44],h:[78,80],f:[100,114],f2:[46,110,-1,54,117]}),
+talon:()=>FIG({...PO.pie,m:[108,40],f:[80,114,-1,90,116.5]},{n:[82,17],h:[82,53],m:[108,34],f:[82,106,-1,90,116.5]},PARED(114)),
+muerto:()=>FIG({...PO.pie,m:[86,59]},{n:[94,44],h:[62,64],f:[78,114],m:[92,78]},'',{w:1}),
+escal:()=>FIG({n:[74,25],h:[72,61],f:[106,98],f2:[72,114]},{n:[106,9],h:[104,45],f:[106,98],f2:[104,98]},ESCAL),
+lat:()=>FIG({...PO.pie,m:[50,30]},{...PO.pie,m:[50,30],f:[116,100,1,125,104]},'<path d="M48 34V117M40 34H56" stroke="#c9ab8e" stroke-width="4" stroke-linecap="round"/>'),
+patada:()=>FIG(PO.cuad,{...PO.cuad,f:[30,66,-1,24,60],f2:PO.cuad.f},ESTER),
+puente:()=>FIG({n:[44,109],h:[80,109],f:[108,112],m:[74,113]},{n:[44,109],h:[78,93],f:[108,112],m:[74,113]},ESTER),
+puente1:()=>FIG({n:[44,109],h:[80,109],f:[108,112],f2:[126,82],m:[74,113]},{n:[44,109],h:[78,93],f:[108,112],f2:[126,68],m:[74,113]},ESTER),
+bug:()=>FIG({n:[52,109],h:[88,109],f:[112,84],f2:[112,84],m:[52,76],m2:[52,76]},{n:[52,109],h:[88,109],f:[140,102],f2:[112,84],m:[22,96],m2:[52,76]},ESTER),
+toque:()=>FIG({n:[48,109],h:[84,109],f:[110,84],f2:[110,84],m:[80,113]},{n:[48,109],h:[84,109],f:[118,112],f2:[110,84],m:[80,113]},ESTER),
+planr:()=>FIG({n:[112,86],h:[78,96],f:[32,99,-1],m:[126,112]},{n:[112,85],h:[78,94],f:[32,99,-1],m:[126,112]},ESTER,{t:4}),
+plan:()=>FIG({n:[112,86],h:[77,93],f:[24,108,1],m:[126,112]},{n:[112,85],h:[77,91],f:[24,108,1],m:[126,112]},ESTER,{t:4}),
+bird:()=>FIG(PO.cuad,{...PO.cuad,m:[144,68],m2:[112,113,1],f:PO.cuad.f,f2:[24,78,-1,16,76]},ESTER),
+flex:()=>FIG({n:[92,30],h:[80,64],f:[68,114],m:[126,38]},{n:[106,36],h:[88,67],f:[68,114],m:[126,40]},PARED(132)),
+curl:()=>FIG({...PO.pie,m:[84,58]},{...PO.pie,m:[98,32]},'',{w:1}),
+press:()=>FIG({...PO.pie,m:[96,16]},{...PO.pie,m:[83,-9]},'',{w:1}),
+tric:()=>FIG({n:[96,42],h:[64,60],f:[78,114],m:[92,62,1]},{n:[96,42],h:[64,60],f:[78,114],m:[64,46,1]},'',{w:1}),
+remo:()=>FIG({n:[96,46],h:[62,62],f:[78,114],m:[96,79]},{n:[96,46],h:[62,62],f:[78,114],m:[82,60,1]},'',{w:1}),
+nada:()=>FIG({n:[100,108],h:[64,111],f:[9.5,112,1],m:[132,111],hd:[115,103]},{n:[100,101],h:[64,111],f:[9.5,107,1],m:[132,94],hd:[114,92]},ESTER),
+desl:()=>FIG({...PO.pie,m:[94,10,1]},{...PO.pie,m:[82,-9,1]},PARED(66)),
+sp:()=>FIG({n:[84,56],h:[60,84],f:[80,114],m:[100,48]},{...PO.pie,m:[83,-9]},'',{w:1}),
+marcha:()=>FIG({...PO.pie,f:[88,90],f2:[80,114],m:[66,50],m2:[98,46]},{...PO.pie,f:[80,114],f2:[88,90],m:[98,46],m2:[66,50]},'',{t:1.8}),
+cam:()=>FIG({n:[82,25],h:[80,61],f:[98,112],f2:[62,108,-1,70,115],m:[66,54],m2:[98,50]},{n:[82,25],h:[80,61],f:[62,108,-1,70,115],f2:[98,112],m:[98,50],m2:[66,54]},'',{t:1.7}),
+tob:()=>FIG({n:[58,50],h:[56,86],f:[92,96,-1,100,88],f2:[80,114],m:[74,80]},{n:[58,50],h:[56,86],f:[92,96,-1,102,100],f2:[80,114],m:[74,80]},SILLA,{t:2.2}),
+rodi:()=>FIG({n:[58,50],h:[56,86],f:[80,114],f2:[80,114],m:[60,84]},{n:[58,50],h:[56,86],f:[110,90,-1,114,82],f2:[80,114],m:[60,84]},SILLA),
+elev:()=>FIG({n:[34,110],h:[70,110],f:[118,86,-1,122,77],m:[62,114]},null,ESTER+COJIN),
+gem:()=>FIG({n:[96,34],h:[86,68],f:[104,114],f2:[52,113],m:[126,42]},{n:[102,37],h:[92,71],f:[104,114],f2:[52,113],m:[126,42]},PARED(132),{t:4}),
+gato:()=>FIG({...PO.cuad,hd:[126,86]},{...PO.cuad,n:[112,80],h:[76,78],hd:[127,68]},ESTER,{t:4.5}),
+nino:()=>FIG({n:[88,100],h:[56,98],f:[50,113,-1,41,116],m:[122,113],hd:[102,107]},null,ESTER),
+};
+const RESP=()=>`<div class="resp" aria-hidden="true"><i></i><span class="in">Coge aire</span><span class="ou">Suelta</span></div>`;
+const tx2=(x,y,t,a='start',s=11)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="#403831">${t}</text>`;
+const ESQ={
+celu:()=>`<svg viewBox="0 0 320 172" role="img" aria-label="Corte de la piel con y sin hoyuelos: la grasa empuja y los tabiques tiran">${[0,1].map(k=>{const x=k*164;return`<path d="M${x+4} 34${k?`Q${x+18} 26 ${x+30} 34T${x+54} 40Q${x+66} 24 ${x+80} 32T${x+104} 40Q${x+118} 24 ${x+130} 34T${x+152} 34`:`H${x+152}`}V60H${x+4}Z" fill="#F4C6CF"/>${[0,1,2].map(i=>`<ellipse cx="${x+28+i*50}" cy="${86-(k?6:0)}" rx="21" ry="${k?31:25}" fill="#F6F5A6"/>`).join('')}${[0,1,2,3].map(i=>`<path d="M${x+4+i*49.500} ${k&&i%3?41:46}V126" stroke="#12382F" stroke-width="${k?3.500:2.500}"/>`).join('')}<path d="M${x+4} 126H${x+152}V140H${x+4}Z" fill="#dba3ad"/>`}).join('')}${tx2(80,18,'Superficie lisa','middle')}${tx2(244,18,'Con hoyuelos','middle')}${tx2(2,160,'Rosa: piel · Amarillo: grasa · Verde: tabiques')}</svg>`,
+vena:()=>`<svg viewBox="0 0 320 180" role="img" aria-label="Vena con válvulas que cierran bien y vena dilatada con válvulas que no cierran"><path d="M52 24V150M108 24V150" stroke="#7fa7bd" stroke-width="6" stroke-linecap="round"/><path d="M55 104Q74 100 80 82Q86 100 105 104" fill="none" stroke="#12382F" stroke-width="4" stroke-linecap="round"/><path d="M80 146V116M80 60V32M72 42L80 32L88 42M72 126L80 116L88 126" stroke="#12382F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M206 24C186 50 226 70 196 92S216 130 206 150M274 24C300 50 254 70 292 92S264 130 274 150" stroke="#7fa7bd" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M200 96Q216 98 222 84M288 96Q270 98 262 84" fill="none" stroke="#12382F" stroke-width="4" stroke-linecap="round"/><path d="M234 146V60M226 70L234 60L242 70M252 62V130M244 120L252 130L260 120" stroke="#b5475c" stroke-width="3" fill="none" stroke-linecap="round"/>${tx2(80,14,'Válvula que cierra','middle')}${tx2(240,14,'Vena dilatada','middle')}${tx2(80,172,'La sangre sube','middle')}${tx2(240,172,'Parte vuelve hacia abajo','middle')}</svg>`,
+gang:()=>`<svg viewBox="0 0 320 132" role="img" aria-label="La linfa entra en el ganglio, se filtra y sale hacia la sangre"><path d="M6 38C50 36 70 50 104 58M6 72H100M6 106C50 108 70 94 104 86" stroke="#9cc0d3" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M216 72H306M294 62L306 72L294 82" stroke="#9cc0d3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 24C214 24 226 54 214 72C226 92 212 122 160 122C108 122 98 94 98 72S108 24 160 24Z" fill="#dce8dc" stroke="#12382F" stroke-width="3"/>${[[130,56],[160,46],[190,58],[126,88],[158,98],[190,88],[158,72]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#F4C6CF" stroke="#12382F" stroke-width="1.5"/>`).join('')}${tx2(4,20,'Entra la linfa')}${tx2(160,14,'Ganglio','middle')}${tx2(316,52,'Vuelve a la sangre','end')}</svg>`};

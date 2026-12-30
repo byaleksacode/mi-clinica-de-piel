@@ -1,1 +1,16 @@
-# mi-clinica-de-piel
+# Mi clínica de piel
+
+Web personal de cuidado de la piel, el pelo y el cuerpo. No necesita instalación ni servidor.
+
+## Ponerla en marcha con GitHub Pages
+
+1. Sube todos estos archivos a la raíz del repositorio.
+2. En el repositorio, abre **Settings > Pages**.
+3. En **Source**, elige **Deploy from a branch**. Después, rama **main** y carpeta **/ (root)**. Pulsa **Save**.
+4. En unos minutos aparece ahí la dirección de la web.
+
+## Dónde se guardan los datos
+
+Lo que anotas y las fotos se quedan en el navegador del dispositivo que usas. No se suben a GitHub.
+Usa **Guardar copia de mis datos** (en Diario o Body) para no perderlos o pasarlos a otro dispositivo.
+No subas esa copia al repositorio.
