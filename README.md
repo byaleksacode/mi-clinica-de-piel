@@ -17,7 +17,7 @@ No subas esa copia al repositorio.
 
 ## Qué no incluye
 
-Mirar la piel con una foto solo funciona en la versión de Claude.
+Analizar la piel con una foto solo funciona en la versión de Claude. Aquí el botón **Foto** guarda la foto en el diario, sin análisis.
 
 ## El tiempo
 

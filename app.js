@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c,12)},add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},hoy=()=>iso(new Date());
 const fd=(s,o={weekday:'long',day:'numeric',month:'long'})=>{const t=dt(s).toLocaleDateString('es-ES',o);return t[0].toUpperCase()+t.slice(1)};
-const P=Object.fromEntries(PROD.map(p=>[p.id,p])),FOTO=new Set('ag anua aro barr bene bio boj cent clar clay drb elf euc eye g9 haru hyd inkey jung kla ksec kue lor me medic meis mg mix miz mpe mpt ms nuxe omit ondo round rov rumi saff sam sorb sun urang vt wella wish'.split(' '));
+const P=Object.fromEntries(PROD.map(p=>[p.id,p])),FOTO=new Set('lan mc ag anua aro barr bene bio boj cent clar clay drb elf euc eye g9 haru hyd inkey jung kla ksec kue lor me medic meis mg mix miz mpe mpt ms nuxe omit ondo round rov rumi saff sam sorb sun urang vt wella wish'.split(' '));
 const img=p=>p.foto?`<img src="/_blob/${encodeURIComponent(p.foto)}" alt="${esc(p.b+' '+p.n)}">`:FOTO.has(p.id)?`<img src="img/${p.id}.webp" alt="${esc(p.b+' '+p.n)}">`:(AT[p.a]||AT['frasco|otro']);
 const ST={v:'Lo puedo usar',a:'Con precaución',r:'Mejor pausar',g:'Por verificar'},OP={ab:'Abierto',sin:'Sin abrir',fin:'Terminado',nd:'Sin indicar'};
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
