@@ -12,5 +12,9 @@ Web personal de cuidado de la piel, el pelo y el cuerpo. No necesita instalació
 ## Dónde se guardan los datos
 
 Lo que anotas y las fotos se quedan en el navegador del dispositivo que usas. No se suben a GitHub.
-Usa **Guardar copia de mis datos** (en Diario o Body) para no perderlos o pasarlos a otro dispositivo.
+Usa **Guardar copia de mis datos** (en Mi diario o en el menú) para no perderlos o pasarlos a otro dispositivo.
 No subas esa copia al repositorio.
+
+## Qué no incluye
+
+Mirar la piel con una foto solo funciona en la versión de Claude.
