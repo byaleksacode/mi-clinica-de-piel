@@ -18,3 +18,7 @@ No subas esa copia al repositorio.
 ## Qué no incluye
 
 Mirar la piel con una foto solo funciona en la versión de Claude.
+
+## El tiempo
+
+El tiempo de hoy en Donosti viene de Open-Meteo (open-meteo.com), sin clave.
